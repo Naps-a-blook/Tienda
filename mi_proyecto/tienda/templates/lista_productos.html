@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lista de productos</title>
+  </head>
+  <body>
+    <h1>Lista de productos</h1>
+
+    {% if productos %}
+    <ul>
+      {% for producto in productos %}
+      <li>
+        {{ producto.nombre }} - {{ producto.precio }} {% if producto.disponible%} (Disponible) {% else %} (No disponible) {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No hay productos registrados.</p>
+    {% endif %}
+
+    <p><a href="{% url 'inicio' %}">Volver al inicio</a></p>
+  </body>
+</html>
